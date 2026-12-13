@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>第一次出国急救包</title>
+<style>
+  :root{--ink:#1c2430;--muted:#5b6675;--line:#e3e8ef;--accent:#d64541;--bg:#faf7f2;--card:#fff}
+  *{box-sizing:border-box} body{margin:0;font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;background:var(--bg);color:var(--ink)}
+  main{max-width:760px;margin:0 auto;padding:24px 16px 64px}
+  h1{font-size:30px;margin:8px 0 4px} .sub{color:var(--muted);margin:0 0 24px;line-height:1.6}
+  section{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin:16px 0}
+  h2{font-size:19px;margin:0 0 12px} label{display:block;font-size:14px;color:var(--muted);margin:10px 0 4px}
+  select,input{width:100%;padding:10px;border:1px solid var(--line);border-radius:8px;font-size:16px;background:#fff}
+  button{margin-top:14px;width:100%;padding:12px;border:0;border-radius:10px;background:var(--accent);color:#fff;font-size:16px;cursor:pointer}
+  .item{display:flex;gap:10px;align-items:flex-start;padding:9px 0;border-bottom:1px dashed var(--line);line-height:1.55}
+  .item:last-child{border-bottom:0} .item input{width:auto;margin-top:4px} .done span{color:var(--muted);text-decoration:line-through}
+  .tag{display:inline-block;font-size:12px;color:var(--accent);border:1px solid var(--accent);border-radius:999px;padding:1px 8px;margin-right:6px}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px} @media(max-width:560px){.grid{grid-template-columns:1fr}}
+  .sos{border:1px solid var(--line);border-radius:12px;padding:14px} .sos h3{margin:0 0 8px;font-size:16px}
+  .sos ol{margin:0;padding-left:20px;line-height:1.7} .case{line-height:1.7;padding:10px 0;border-bottom:1px dashed var(--line)}
+  .case:last-child{border-bottom:0} .lesson{color:var(--accent);font-weight:600}
+  footer{color:var(--muted);font-size:13px;line-height:1.7;text-align:center;margin-top:28px}
+</style>
+</head>
+<body>
+<main>
+  <h1>🧳 第一次出国急救包</h1>
+  <p class="sub">带过很多朋友第一次出国的人做的单页工具：生成出行前清单，落地出事时先做这 3 步。打勾状态存在你自己的浏览器里。</p>
+
+  <section>
+    <h2>① 出行前清单生成器</h2>
+    <label>去哪里</label>
+    <select id="dest">
+      <option value="jp">日本</option><option value="th">泰国</option>
+      <option value="tw">中国台湾</option><option value="eu">欧洲</option>
+      <option value="other">其他</option>
+    </select>
+    <label>去几天</label>
+    <input id="days" type="number" min="1" max="60" value="5">
+    <label>和谁去</label>
+    <select id="who">
+      <option value="solo">自己</option><option value="friend">带第一次出国的朋友</option>
+      <option value="parents">带爸妈</option>
+    </select>
+    <button id="gen">生成我的清单</button>
+    <div id="list" style="margin-top:10px"></div>
+  </section>
+
+  <section>
+    <h2>② 落地急救卡（先做这 3 步）</h2>
+    <div class="grid">
+      <div class="sos"><h3>🛂 护照丢了</h3><ol>
+        <li>先回想最后一次用它的地方，酒店前台、机场柜台先问一圈。</li>
+        <li>去当地警局报案，拿到报案证明（补办旅行证要用）。</li>
+        <li>联系中国驻当地使领馆，申请旅行证回国；出发前先把护照照片页存手机和邮箱。</li></ol></div>
+      <div class="sos"><h3>🧭 迷路了</h3><ol>
+        <li>停在人多的亮处，先别乱走；打开地图定位，截图发给同行人。</li>
+        <li>找便利店、车站工作人员，把酒店地址（当地语言版）给对方看。</li>
+        <li>打车回酒店，车牌拍照发给同行人，上车再报平安。</li></ol></div>
+      <div class="sos"><h3>🤒 生病了</h3><ol>
+        <li>先量体温、补水；常用药按说明书吃，别硬扛行程。</li>
+        <li>高烧不退、呼吸困难、剧烈疼痛：直接去医院急诊，带护照和保险单。</li>
+        <li>留好所有单据和诊断证明，回国向旅行保险理赔。</li></ol></div>
+      <div class="sos"><h3>💸 钱不够／卡刷不了</h3><ol>
+        <li>换一张卡试，境外支付记得开；手机支付看当地是否支持。</li>
+        <li>找银行 ATM 用银联卡取现，手续费先看屏幕提示再确认。</li>
+        <li>实在不行请家人汇款或同行人先垫，金额当场记清，别靠记忆。</li></ol></div>
+    </div>
+    <p class="sub" style="margin:14px 0 0">出发前把当地报警／急救号码、酒店地址（当地语言）、使领馆电话存进手机备忘录，并截图离线保存。</p>
+  </section>
+
+  <section>
+    <h2>③ 翻车实录（真事，2026 年 11 月台湾行）</h2>
+    <div class="case"><span class="tag">赶车</span>台南→台北高铁对号座全日售罄，改搭台铁 120 次，11:07 开车——11:14 才从酒店出发，没赶上。<br><span class="lesson">教训：热门日期的城际票提前买；查班次按官方时刻表逐班核对，别按同型车推算到站时间。</span></div>
+    <div class="case"><span class="tag">机票</span>返程想买的那班大湾区 HB703 售罄，好在早订了国泰联程 CX443＋CX940，行李直挂广州。<br><span class="lesson">教训：返程别拖到最后一天才订；联程票转机不用入境、不用提行李。</span></div>
+    <div class="case"><span class="tag">付款</span>订酒店时 Bybit 付款失败（restricted region），换一张卡才付成。<br><span class="lesson">教训：出国至少带两条支付路线，一条失败立刻有备胎。</span></div>
+  </section>
+
+  <footer>第一次出国急救包 · v1 草稿<br>清单是通用提醒，签证与入境要求请以目的地官方最新公布为准。</footer>
+</main>
+<script>
+const base=[
+ ["证件","护照有效期 6 个月以上，照片页拍照存手机＋邮箱"],
+ ["证件","签证／入境许可办好，打印一份纸质版"],
+ ["钱","两条支付路线：一张境外能刷的卡＋手机支付／少量当地现金"],
+ ["钱","银行卡开通境外支付，记下银行境外客服电话"],
+ ["通讯","电话卡或 eSIM 提前买好，落地就能用地图和打车"],
+ ["保险","旅行保险买好，保单和理赔电话存手机"],
+ ["行李","充电宝随身带（别托运），转换插头查目的地插座类型"],
+ ["行李","常用药随身带，处方药带好说明书或处方"],
+ ["住宿","第一晚酒店地址存当地语言版，截图离线保存"],
+ ["行程","返程机票／车票提前订，热门日期别拖到最后一天"]];
+const byDest={
+ jp:[["日本","填好 Visit Japan Web，入境码截图"],["日本","交通卡（Suica 等）提前绑手机钱包"]],
+ th:[["泰国","入境卡／电子入境要求出发前查官方最新公布"],["泰国","防晒和驱蚊液，寺庙行程备遮肩遮膝的衣服"]],
+ tw:[["台湾","入台证／签注有效期核对好，打印随身"],["台湾","悠游卡落地可买，高铁票热门日期提前订"]],
+ eu:[["欧洲","申根签证材料和行程单打印随身"],["欧洲","防盗：贴身腰包，护照和大额现金分开放"]],
+ other:[["通用","目的地入境要求查官方公布，别只看攻略帖"]]};
+const byWho={
+ solo:[["自己","行程单发给一个家人，约定每天报平安的时间"]],
+ friend:[["同行人","把清单发给朋友一起打勾，证件各自保管、照片互存一份"],["同行人","提前说好预算和分账方式，付款当场记清"]],
+ parents:[["爸妈","慢病常用药带足全程量，分两个包放"],["爸妈","行程别排满，每天留午休；酒店选离车站近、有电梯的"]]};
+const key="rescue-kit-checks";
+function render(items){
+  const saved=JSON.parse(localStorage.getItem(key)||"{}");
+  document.getElementById("list").innerHTML=items.map((it,i)=>{
+    const id=it[0]+"|"+it[1];
+    return `<div class="item ${saved[id]?"done":""}"><input type="checkbox" data-id="${id}" ${saved[id]?"checked":""}><span><span class="tag">${it[0]}</span>${it[1]}</span></div>`;
+  }).join("");
+  document.querySelectorAll("#list input").forEach(cb=>cb.addEventListener("change",()=>{
+    const s=JSON.parse(localStorage.getItem(key)||"{}"); s[cb.dataset.id]=cb.checked;
+    localStorage.setItem(key,JSON.stringify(s)); cb.closest(".item").classList.toggle("done",cb.checked);
+  }));
+}
+document.getElementById("gen").addEventListener("click",()=>{
+  const d=document.getElementById("dest").value, w=document.getElementById("who").value;
+  const days=Math.max(1,parseInt(document.getElementById("days").value||"5",10));
+  const items=[...base,...(byDest[d]||[]),...(byWho[w]||[]),
+    ["行李",`衣物按 ${days} 天带：内衣裤 ${days} 套，外衣可隔天换，留一套放随身包防行李延误`]];
+  render(items);
+});
+document.getElementById("gen").click();
+</script>
+</body>
+</html>
