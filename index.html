@@ -20,7 +20,7 @@
   .sos{border:1px solid var(--line);border-radius:12px;padding:14px} .sos h3{margin:0 0 8px;font-size:16px}
   .sos ol{margin:0;padding-left:20px;line-height:1.7} .case{line-height:1.7;padding:10px 0;border-bottom:1px dashed var(--line)}
   .case:last-child{border-bottom:0} .lesson{color:var(--accent);font-weight:600}
-  footer{color:var(--muted);font-size:13px;line-height:1.7;text-align:center;margin-top:28px}
+  .row{display:flex;gap:10px}.row button{flex:1}.ghost{background:#fff;color:var(--accent);border:1px solid var(--accent)}#progress{font-size:14px;color:var(--muted);margin-top:12px}.bar{height:8px;background:var(--line);border-radius:999px;overflow:hidden;margin-top:6px}.bar i{display:block;height:100%;background:var(--accent);width:0;transition:width .2s}textarea{width:100%;padding:10px;border:1px solid var(--line);border-radius:8px;font-size:16px;font-family:inherit}footer{color:var(--muted);font-size:13px;line-height:1.7;text-align:center;margin-top:28px}
 </style>
 </head>
 <body>
@@ -44,7 +44,10 @@
       <option value="parents">带爸妈</option>
     </select>
     <button id="gen">生成我的清单</button>
+    <div id="progress"></div><div class="bar"><i id="barfill"></i></div>
     <div id="list" style="margin-top:10px"></div>
+    <div class="row"><button id="copy" class="ghost">复制清单发给同行人</button><button id="reset" class="ghost">清空打勾</button></div>
+    <p class="sub" id="copymsg" style="margin:8px 0 0"></p>
   </section>
 
   <section>
@@ -71,13 +74,23 @@
   </section>
 
   <section>
-    <h2>③ 翻车实录（真事，2026 年 11 月台湾行）</h2>
+    <h2>③ 我的急救信息（出发前填，存在自己浏览器）</h2>
+    <label>第一晚酒店（当地语言地址）</label><textarea id="f_hotel" rows="2" placeholder="把酒店当地语言地址粘进来，迷路时给司机看"></textarea>
+    <label>当地报警／急救号码</label><input id="f_emg" placeholder="出发前查官方号码填这里">
+    <label>中国驻当地使领馆电话</label><input id="f_cons" placeholder="出发前查领事服务网填这里">
+    <label>旅行保险理赔电话</label><input id="f_ins" placeholder="保单上的理赔电话">
+    <label>紧急联系人</label><input id="f_contact" placeholder="姓名＋电话">
+    <p class="sub" style="margin:10px 0 0">填完截图存相册，离线也能看。这里不上传任何服务器。</p>
+  </section>
+
+  <section>
+    <h2>④ 翻车实录（真事，2026 年 11 月台湾行）</h2>
     <div class="case"><span class="tag">赶车</span>台南→台北高铁对号座全日售罄，改搭台铁 120 次，11:07 开车——11:14 才从酒店出发，没赶上。<br><span class="lesson">教训：热门日期的城际票提前买；查班次按官方时刻表逐班核对，别按同型车推算到站时间。</span></div>
     <div class="case"><span class="tag">机票</span>返程想买的那班大湾区 HB703 售罄，好在早订了国泰联程 CX443＋CX940，行李直挂广州。<br><span class="lesson">教训：返程别拖到最后一天才订；联程票转机不用入境、不用提行李。</span></div>
     <div class="case"><span class="tag">付款</span>订酒店时 Bybit 付款失败（restricted region），换一张卡才付成。<br><span class="lesson">教训：出国至少带两条支付路线，一条失败立刻有备胎。</span></div>
   </section>
 
-  <footer>第一次出国急救包 · v1 草稿<br>清单是通用提醒，签证与入境要求请以目的地官方最新公布为准。</footer>
+  <footer>第一次出国急救包 · v2<br>清单是通用提醒，签证与入境要求请以目的地官方最新公布为准。</footer>
 </main>
 <script>
 const base=[
@@ -102,7 +115,15 @@ const byWho={
  friend:[["同行人","把清单发给朋友一起打勾，证件各自保管、照片互存一份"],["同行人","提前说好预算和分账方式，付款当场记清"]],
  parents:[["爸妈","慢病常用药带足全程量，分两个包放"],["爸妈","行程别排满，每天留午休；酒店选离车站近、有电梯的"]]};
 const key="rescue-kit-checks";
+let currentItems=[];
+function updateProgress(){
+  const boxes=[...document.querySelectorAll("#list input")];
+  const done=boxes.filter(b=>b.checked).length;
+  document.getElementById("progress").textContent=boxes.length?`已完成 ${done} / ${boxes.length}`:"";
+  document.getElementById("barfill").style.width=boxes.length?(done/boxes.length*100)+"%":"0";
+}
 function render(items){
+  currentItems=items;
   const saved=JSON.parse(localStorage.getItem(key)||"{}");
   document.getElementById("list").innerHTML=items.map((it,i)=>{
     const id=it[0]+"|"+it[1];
@@ -110,15 +131,28 @@ function render(items){
   }).join("");
   document.querySelectorAll("#list input").forEach(cb=>cb.addEventListener("change",()=>{
     const s=JSON.parse(localStorage.getItem(key)||"{}"); s[cb.dataset.id]=cb.checked;
-    localStorage.setItem(key,JSON.stringify(s)); cb.closest(".item").classList.toggle("done",cb.checked);
+    localStorage.setItem(key,JSON.stringify(s)); cb.closest(".item").classList.toggle("done",cb.checked); updateProgress();
   }));
+  updateProgress();
 }
 document.getElementById("gen").addEventListener("click",()=>{
   const d=document.getElementById("dest").value, w=document.getElementById("who").value;
-  const days=Math.max(1,parseInt(document.getElementById("days").value||"5",10));
+  const days=Math.min(60,Math.max(1,parseInt(document.getElementById("days").value||"5",10)));
   const items=[...base,...(byDest[d]||[]),...(byWho[w]||[]),
     ["行李",`衣物按 ${days} 天带：内衣裤 ${days} 套，外衣可隔天换，留一套放随身包防行李延误`]];
   render(items);
+});
+document.getElementById("copy").addEventListener("click",async()=>{
+  const saved=JSON.parse(localStorage.getItem(key)||"{}");
+  const text="第一次出国清单\n"+currentItems.map(it=>`${saved[it[0]+"|"+it[1]]?"☑":"☐"} [${it[0]}] ${it[1]}`).join("\n");
+  try{await navigator.clipboard.writeText(text);document.getElementById("copymsg").textContent="已复制，粘贴发给同行人就行。";}
+  catch(e){document.getElementById("copymsg").textContent="复制失败，长按清单手动复制。";}
+});
+document.getElementById("reset").addEventListener("click",()=>{localStorage.removeItem(key);document.getElementById("gen").click();});
+["f_hotel","f_emg","f_cons","f_ins","f_contact"].forEach(id=>{
+  const el=document.getElementById(id);
+  el.value=localStorage.getItem("rescue-kit-"+id)||"";
+  el.addEventListener("input",()=>localStorage.setItem("rescue-kit-"+id,el.value));
 });
 document.getElementById("gen").click();
 </script>
