@@ -80,6 +80,8 @@
     <label>中国驻当地使领馆电话</label><input id="f_cons" placeholder="出发前查领事服务网填这里">
     <label>旅行保险理赔电话</label><input id="f_ins" placeholder="保单上的理赔电话">
     <label>紧急联系人</label><input id="f_contact" placeholder="姓名＋电话">
+    <button id="copyinfo" class="ghost">复制急救信息发给同行人</button>
+    <p class="sub" id="infomsg" style="margin:8px 0 0"></p>
     <p class="sub" style="margin:10px 0 0">填完截图存相册，离线也能看。这里不上传任何服务器。</p>
   </section>
 
@@ -90,7 +92,7 @@
     <div class="case"><span class="tag">付款</span>订酒店时 Bybit 付款失败（restricted region），换一张卡才付成。<br><span class="lesson">教训：出国至少带两条支付路线，一条失败立刻有备胎。</span></div>
   </section>
 
-  <footer>第一次出国急救包 · v2<br>清单是通用提醒，签证与入境要求请以目的地官方最新公布为准。</footer>
+  <footer>第一次出国急救包 · v3<br>首次打开后可离线打开，没网也能看急救卡。清单是通用提醒，签证与入境要求请以目的地官方最新公布为准。</footer>
 </main>
 <script>
 const base=[
@@ -154,7 +156,23 @@ document.getElementById("reset").addEventListener("click",()=>{localStorage.remo
   el.value=localStorage.getItem("rescue-kit-"+id)||"";
   el.addEventListener("input",()=>localStorage.setItem("rescue-kit-"+id,el.value));
 });
+document.getElementById("copyinfo").addEventListener("click",async()=>{
+  const fields=[["第一晚酒店（当地语言地址）","f_hotel"],["当地报警／急救号码","f_emg"],
+    ["中国驻当地使领馆电话","f_cons"],["旅行保险理赔电话","f_ins"],["紧急联系人","f_contact"]];
+  const lines=fields.map(([label,id])=>{
+    const v=document.getElementById(id).value.trim();
+    return v?`${label}：${v}`:null;
+  }).filter(Boolean);
+  const msg=document.getElementById("infomsg");
+  if(!lines.length){msg.textContent="先填一项，再复制。";return;}
+  try{await navigator.clipboard.writeText("我的急救信息\n"+lines.join("\n"));
+    msg.textContent="已复制，粘贴发给同行人或存进备忘录。";}
+  catch(e){msg.textContent="复制失败，截图存相册也一样。";}
+});
 document.getElementById("gen").click();
+if("serviceWorker" in navigator && location.protocol==="https:"){
+  navigator.serviceWorker.register("sw.js").catch(()=>{});
+}
 </script>
 </body>
 </html>
