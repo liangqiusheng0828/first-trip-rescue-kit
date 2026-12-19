@@ -1,7 +1,7 @@
-// First Trip Rescue Kit v3: offline cache for the single page.
+// First Trip Rescue Kit v4: offline cache for the single page.
 // First visit caches the page; later visits work without a network,
 // which is the point — landing emergencies often happen with no signal.
-const CACHE = "rescue-kit-v3";
+const CACHE = "rescue-kit-v4";
 const ASSETS = ["./", "./index.html"];
 
 self.addEventListener("install", (event) => {

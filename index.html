@@ -7,7 +7,7 @@
 <style>
   :root{--ink:#1c2430;--muted:#5b6675;--line:#e3e8ef;--accent:#d64541;--bg:#faf7f2;--card:#fff}
   *{box-sizing:border-box} body{margin:0;font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;background:var(--bg);color:var(--ink)}
-  main{max-width:760px;margin:0 auto;padding:24px 16px 64px}
+  main{max-width:760px;margin:0 auto;padding:24px 16px 96px}
   h1{font-size:30px;margin:8px 0 4px} .sub{color:var(--muted);margin:0 0 24px;line-height:1.6}
   section{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin:16px 0}
   h2{font-size:19px;margin:0 0 12px} label{display:block;font-size:14px;color:var(--muted);margin:10px 0 4px}
@@ -21,6 +21,9 @@
   .sos ol{margin:0;padding-left:20px;line-height:1.7} .case{line-height:1.7;padding:10px 0;border-bottom:1px dashed var(--line)}
   .case:last-child{border-bottom:0} .lesson{color:var(--accent);font-weight:600}
   .row{display:flex;gap:10px}.row button{flex:1}.ghost{background:#fff;color:var(--accent);border:1px solid var(--accent)}#progress{font-size:14px;color:var(--muted);margin-top:12px}.bar{height:8px;background:var(--line);border-radius:999px;overflow:hidden;margin-top:6px}.bar i{display:block;height:100%;background:var(--accent);width:0;transition:width .2s}textarea{width:100%;padding:10px;border:1px solid var(--line);border-radius:8px;font-size:16px;font-family:inherit}footer{color:var(--muted);font-size:13px;line-height:1.7;text-align:center;margin-top:28px}
+  html{scroll-behavior:smooth} #emergency{scroll-margin-top:16px}
+  .sosbtn{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:10;display:inline-flex;align-items:center;gap:6px;background:var(--accent);color:#fff;text-decoration:none;font-weight:700;font-size:16px;padding:14px 20px;border-radius:999px;box-shadow:0 6px 20px rgba(214,69,65,.45)}
+  .sosbtn:active{transform:scale(.97)}
 </style>
 </head>
 <body>
@@ -50,7 +53,7 @@
     <p class="sub" id="copymsg" style="margin:8px 0 0"></p>
   </section>
 
-  <section>
+  <section id="emergency">
     <h2>② 落地急救卡（先做这 3 步）</h2>
     <div class="grid">
       <div class="sos"><h3>🛂 护照丢了</h3><ol>
@@ -92,8 +95,9 @@
     <div class="case"><span class="tag">付款</span>订酒店时 Bybit 付款失败（restricted region），换一张卡才付成。<br><span class="lesson">教训：出国至少带两条支付路线，一条失败立刻有备胎。</span></div>
   </section>
 
-  <footer>第一次出国急救包 · v3<br>首次打开后可离线打开，没网也能看急救卡。清单是通用提醒，签证与入境要求请以目的地官方最新公布为准。</footer>
+  <footer>第一次出国急救包 · v4<br>首次打开后可离线打开，没网也能看急救卡。清单是通用提醒，签证与入境要求请以目的地官方最新公布为准。</footer>
 </main>
+<a class="sosbtn" href="#emergency" aria-label="跳到落地急救卡">🆘 Emergency</a>
 <script>
 const base=[
  ["证件","护照有效期 6 个月以上，照片页拍照存手机＋邮箱"],
